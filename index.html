@@ -592,13 +592,24 @@ footer nav { display: flex; gap: 28px; }
   // The gun: 48 pictures of one whole turn for each build. It turns with the page and with the hand.
   const TURN = 48, gun = $('#gun'), plate = $('canvas', gun), ink = plate.getContext('2d'), sets = {}, kinds = $$('#builds button'), words = $$('#words b');
   let build = 0, base = 2, turned = 0, near = false, hand = null;
+  // Eight views of every build come first, so that there is something to see soon, then the ones between.
   function pictures(name) {
-    return sets[name] ??= Array.from({ length: TURN }, (_, i) => { const p = new Image(); p.onload = aim; p.src = `turn/${name}_${pad(i, 2)}.webp`; return p; });
+    if (sets[name]) return sets[name];
+    const all = sets[name] = [];
+    for (const step of [6, 1]) for (let i = 0; i < TURN; i += step) {
+      if (all[i]) continue;
+      const p = all[i] = new Image();
+      if (step > 1) p.fetchPriority = 'high';
+      p.onload = aim; p.src = `turn/${name}_${pad(i, 2)}.webp`;
+    }
+    return all;
   }
   function aim() {
     if (!near) return;
-    const p = pictures(kinds[build].dataset.set)[((Math.round(base + turned) % TURN) + TURN) % TURN];
-    if (!p.complete || !p.naturalWidth) return;
+    const all = pictures(kinds[build].dataset.set), at = Math.round(base + turned), is = i => { const p = all[((i % TURN) + TURN) % TURN]; return p.complete && p.naturalWidth && p; };
+    let p;
+    for (let d = 0; d <= TURN / 2 && !p; d++) p = is(at - d) || is(at + d);
+    if (!p) return;
     ink.clearRect(0, 0, plate.width, plate.height); ink.drawImage(p, 0, 0, plate.width, plate.height);
   }
   function choice(i) {
