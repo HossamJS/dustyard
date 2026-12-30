@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dustyard: a team shooter for you and your friends</title>
+<meta name="description" content="Host a match, send the code, play. A first-person team shooter for 2 to 8 friends on Windows and Mac.">
+<!-- For friends with the link. Take this line out when the game is for everybody. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141a24">
+<meta property="og:title" content="Dustyard">
+<meta property="og:description" content="Host a match, send the code, play. For 2 to 8 friends on Windows and Mac.">
+<meta property="og:image" content="https://hossamjs.github.io/dustyard/img/share.jpg">
+<meta property="og:url" content="https://hossamjs.github.io/dustyard/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" as="image" href="film/hero.webp">
+<link rel="preload" as="font" type="font/ttf" href="img/BarlowCondensed-Bold.ttf" crossorigin>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 500; font-display: swap; src: url(img/BarlowCondensed-Medium.ttf); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(img/BarlowCondensed-Bold.ttf); }
+
+:root {
+  --ember: #ff8a33;
+  --cobalt: #3f7fe6;
+  --dust: #d3b596;
+  --dust-deep: #b99572;
+  --steel: #141a24;
+  --bone: #f6f0e4;
+  --edge: clamp(20px, 5vw, 88px);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 500 clamp(1.25rem, 1.1rem + .5vw, 1.5rem)/1.45 "Barlow Condensed", "Arial Narrow", sans-serif; color: var(--bone); background: var(--steel); }
+h1, h2, h3 { font-weight: 700; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.6rem, 1.8rem + 3.4vw, 5rem); }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--bone); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+/* The film. When the page opens it is seen through the letters of the name first. */
+.front { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; isolation: isolate; background: #0b0f16; }
+.front video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.front::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(20 26 36 / .3), transparent 24%, transparent 42%, rgb(20 26 36 / .72) 78%, var(--steel)); }
+.call { width: 100%; padding: 0 var(--edge) clamp(24px, 4.5vh, 56px); }
+.call h1, .veil b { font-size: min(25.4vw, 58svh); line-height: .78; letter-spacing: -.012em; text-transform: uppercase; font-weight: 700; white-space: nowrap; }
+.call h1 { margin-left: -.035em; }
+.row { margin-top: clamp(20px, 3.4vh, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 56px; }
+.row > p { max-width: 25ch; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.2rem); line-height: 1.18; text-wrap: balance; }
+.veil { position: absolute; inset: 0; background: #000; color: #fff; mix-blend-mode: multiply; display: none; align-items: center; justify-content: center; pointer-events: none; }
+.still { position: absolute; top: 24px; right: var(--edge); width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(20 26 36 / .62); }
+.still:hover { background: var(--steel); }
+.still svg { width: 20px; height: 20px; }
+
+.get { display: grid; gap: 12px; justify-items: start; }
+.go { display: inline-flex; align-items: center; gap: 16px; min-height: 72px; padding: 10px 34px 12px 28px; border: 0; border-radius: 6px; background: var(--ember); color: #1a1008; text-decoration: none; text-shadow: none; text-align: left; line-height: 1.1; transition: background-color .15s, transform .15s; }
+.go b { display: block; font-size: 1.8rem; }
+.go small { font-size: 1.1rem; }
+.go svg { width: 34px; height: 34px; flex: none; }
+.go:hover { background: #ffa055; }
+.go:active { transform: scale(.98); }
+.go + .go { background: var(--cobalt); color: #fff; }
+.go + .go:hover { background: #5b94ef; }
+#send { background: var(--ember); color: #1a1008; }
+.other { font-size: 1.2rem; }
+
+/* The places */
+.places { position: relative; padding: clamp(56px, 8vw, 120px) 0; }
+.places h2 { padding: 0 var(--edge); max-width: 16ch; }
+.stage { position: relative; margin-top: clamp(28px, 4vw, 56px); aspect-ratio: 16 / 9; max-height: 92vh; width: 100%; overflow: hidden; background: #0b0f16; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s; }
+.stage video.on { opacity: 1; }
+.pick { display: grid; grid-template-columns: repeat(4, 1fr); }
+.pick button { background: none; border: 0; border-top: 6px solid #2c3545; text-align: left; padding: 22px var(--edge) 0 0; margin: 0; line-height: 1.3; opacity: .72; transition: opacity .15s, border-color .15s; }
+.pick button:first-child { padding-left: var(--edge); }
+.pick b { display: block; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.3rem); line-height: 1.1; }
+.pick span { font-size: 1.15rem; }
+.pick button:hover { opacity: 1; }
+.pick [aria-selected=true] { opacity: 1; border-color: var(--ember); }
+
+/* Dust: the gun and how it works */
+.dust { background: var(--dust); color: #1d140c; padding: clamp(64px, 9vw, 140px) var(--edge); }
+.dust :focus-visible { outline-color: #1d140c; }
+.dust h2 + p { margin-top: 18px; max-width: 52ch; }
+.gun { position: relative; overflow: hidden; margin: 0 calc(var(--edge) * -1); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.gun:active { cursor: grabbing; }
+.gun canvas { display: block; width: min(100%, 1500px); aspect-ratio: 2 / 1; margin: -2.5% auto; }
+.builds { display: flex; flex-wrap: wrap; gap: 10px; }
+.builds button { flex: 1 1 210px; text-align: left; padding: 14px 20px 16px; border: 0; border-radius: 6px; background: rgb(29 20 12 / .12); line-height: 1.25; transition: background-color .15s; }
+.builds b { display: block; font-size: 1.55rem; }
+.builds span { font-size: 1.12rem; }
+.builds button:hover { background: rgb(29 20 12 / .22); }
+.builds [aria-selected=true] { background: #1d140c; color: var(--bone); }
+.code { margin-top: clamp(80px, 11vw, 180px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 110px); align-items: center; }
+.code p { margin-top: 20px; max-width: 46ch; }
+.tiles { display: flex; gap: clamp(5px, .8vw, 12px); }
+.tiles span { flex: 1; aspect-ratio: 3 / 4; display: grid; place-items: center; font-weight: 700; font-size: clamp(2.2rem, 6.4vw, 6.4rem); line-height: 1; color: var(--bone); background: var(--steel); border-radius: 4px; }
+.facts { margin-top: clamp(56px, 7vw, 110px); display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 36px clamp(28px, 4vw, 64px); }
+.facts h3 { font-size: 1.9rem; margin-bottom: 8px; }
+
+/* The two teams */
+.teams { position: relative; min-height: min(100vh, 62vw); overflow: hidden; display: grid; place-items: center; isolation: isolate; text-align: center; }
+.teams > img, .teams > canvas { position: absolute; pointer-events: none; }
+.yard { inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -4; }
+.team { bottom: -5%; height: 100%; width: auto; z-index: -2; }
+.red { left: -1vw; }
+.blue { right: -1vw; }
+.haze { inset: 0; width: 100%; height: 100%; z-index: -1; }
+.sides { width: min(44vw, 640px); padding: 48px 0; text-shadow: 0 2px 24px rgb(10 12 18 / .75); }
+.sides .get { margin-top: 30px; justify-items: center; }
+
+/* The first start */
+.start { background: var(--dust-deep); color: #1d140c; padding: clamp(64px, 8vw, 120px) var(--edge); }
+.start :focus-visible { outline-color: #1d140c; }
+.start > p { margin-top: 18px; max-width: 62ch; }
+.which { display: inline-flex; margin-top: 32px; padding: 5px; border-radius: 8px; background: rgb(29 20 12 / .16); }
+.which button { min-height: 50px; padding: 6px 28px 8px; border: 0; border-radius: 5px; background: none; font-weight: 700; }
+.which [aria-selected=true] { background: #1d140c; color: var(--bone); }
+.steps { list-style: none; padding: 0; margin-top: 32px; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px clamp(28px, 4vw, 64px); }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); display: block; font-weight: 700; font-size: 3.4rem; line-height: 1; margin-bottom: 10px; }
+
+footer { padding: 56px var(--edge) 64px; display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; font-size: 1.15rem; }
+footer p { max-width: 62ch; }
+footer nav { display: flex; gap: 28px; }
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .row { display: grid; justify-content: stretch; }
+  .row > p { max-width: 30ch; }
+  .go { width: 100%; max-width: 440px; }
+  .get, .sides .get { justify-items: stretch; }
+  .stage { aspect-ratio: 4 / 3; }
+  .pick { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .pick button { padding: 16px 16px 0 var(--edge); }
+  .gun canvas { width: 132%; margin: -4% -16%; }
+  .code { grid-template-columns: 1fr; }
+  .teams { min-height: 0; padding-top: 82vw; }
+  .team { height: auto; bottom: auto; top: 6vw; }
+  .red { width: 66vw; left: -9vw; } .blue { width: 53vw; right: -5vw; }
+  .teams::after { content: ""; position: absolute; inset: 40vw 0 0; z-index: -1; background: linear-gradient(transparent, var(--steel) 46vw); }
+  .sides { width: 100%; padding: 0 var(--edge) 64px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Once, when the page opens. */
+  .veil { display: flex; animation: lift .9s 1.15s cubic-bezier(.7, 0, .3, 1) both; }
+  .veil b { animation: near 2.05s cubic-bezier(.7, 0, .84, 0) both; }
+  .call, .still { animation: appear .7s 1.75s both; }
+  @keyframes lift { 60% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+  @keyframes near { from { scale: 1; } 40% { scale: 1.03; } to { scale: 5; } }
+  @keyframes appear { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="front" id="top">
+  <video id="film" src="film/hero.mp4" poster="film/hero.webp" muted loop playsinline preload="auto" aria-label="Scenes from matches in Dustyard"></video>
+  <div class="call">
+    <h1>Dustyard</h1>
+    <div class="row">
+      <p>A team shooter for you and up to seven friends. Host a match, send the code, play.</p>
+      <!-- Without scripts both buttons are shown. -->
+      <div class="get">
+        <a class="go" data-for="windows" href="https://github.com/HossamJS/dustyard/releases/latest/download/Dustyard-Windows.zip">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.6 10.6 3.4v8.1H2zM11.7 3.2 22 1.8v9.7H11.7zM2 12.6h8.6v8.1L2 19.5zM11.7 12.6H22v9.7l-10.3-1.4z"/></svg>
+          <span><b>Download for Windows</b><small>Windows 10 or 11, 729 MB</small></span></a>
+        <a class="go" data-for="mac" href="https://github.com/HossamJS/dustyard/releases/latest/download/Dustyard-Mac.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5h15v11h-15zM1.5 19.5h21"/></svg>
+          <span><b>Download for Mac</b><small>macOS 12 or newer, 754 MB</small></span></a>
+        <button class="go" id="send" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.500 4.500M4.500 13v7.500h15V13"/></svg>
+          <span><b>Send link to computer</b><small id="sent" role="status">Dustyard needs Windows or a Mac</small></span></button>
+        <a class="other" id="other" href="#" hidden></a>
+      </div>
+    </div>
+  </div>
+  <div class="veil" aria-hidden="true"><b>Dustyard</b></div>
+  <button class="still" id="still" type="button" aria-label="Pause the film"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+</header>
+
+<main>
+  <section class="places" aria-labelledby="places">
+    <h2 id="places">Four places to fight over</h2>
+    <div class="stage" id="stage" role="tabpanel" aria-label="Film from a match">
+      <video class="on" src="film/embassy.mp4" poster="film/embassy.webp" muted loop playsinline preload="none"></video>
+      <video src="film/yard.mp4" poster="film/yard.webp" muted loop playsinline preload="none"></video>
+      <video src="film/havana.mp4" poster="film/havana.webp" muted loop playsinline preload="none"></video>
+      <video src="film/station.mp4" poster="film/station.webp" muted loop playsinline preload="none"></video>
+    </div>
+    <div class="pick" role="tablist" aria-label="Maps">
+      <button role="tab" aria-controls="stage" aria-selected="true"><b>Desert Embassy</b><span>Walls, rooftops and long lines</span></button>
+      <button role="tab" aria-controls="stage" aria-selected="false" tabindex="-1"><b>Shipping Yard</b><span>Close corners between containers</span></button>
+      <button role="tab" aria-controls="stage" aria-selected="false" tabindex="-1"><b>Old Havana</b><span>Balconies above open squares</span></button>
+      <button role="tab" aria-controls="stage" aria-selected="false" tabindex="-1"><b>Central Station</b><span>Trains and tunnels at night</span></button>
+    </div>
+  </section>
+
+  <section class="dust">
+    <h2>Ten guns to rebuild</h2>
+    <p>Change sights, barrels, grips, magazines and stocks. Each part helps in one way and costs you in another. Drag the gun to turn it.</p>
+    <div class="gun" id="gun"><canvas width="1200" height="600" role="img" aria-label="A rifle from the game, seen from all sides"></canvas></div>
+    <div class="builds" role="tablist" aria-label="Builds" id="builds">
+      <button role="tab" data-set="plain" aria-selected="true"><b>As it comes</b><span>Iron sights, nothing added</span></button>
+      <button role="tab" data-set="close" aria-selected="false" tabindex="-1"><b>Close corners</b><span>Red dot, short barrel, drum</span></button>
+      <button role="tab" data-set="far" aria-selected="false" tabindex="-1"><b>Long lines</b><span>Six times scope, long barrel, bipod</span></button>
+      <button role="tab" data-set="quiet" aria-selected="false" tabindex="-1"><b>Quiet</b><span>Silencer, holo sight, red laser</span></button>
+    </div>
+    <div class="code">
+      <div>
+        <h2>Your friends need six characters</h2>
+        <p>Choose Internet, press Host and send the code. They press Join and type it in. Nobody makes an account, and Windows and Mac play together.</p>
+      </div>
+      <div class="tiles" role="img" aria-label="Example of a join code: K 7 M 2 R X"><span>K</span><span>7</span><span>M</span><span>2</span><span>R</span><span>X</span></div>
+    </div>
+    <div class="facts">
+      <div><h3>Five ways to play</h3><p>Teams, free for all, gun game, Domination, and Search and Destroy.</p></div>
+      <div><h3>Bots fill the gaps</h3><p>Only three of you tonight? The computer takes the empty places, in three strengths.</p></div>
+      <div><h3>Talk to your team</h3><p>Hold a key and speak. You can mute anybody.</p></div>
+    </div>
+  </section>
+
+  <section class="teams">
+    <img class="yard" src="img/yard.webp" alt="" loading="lazy">
+    <img class="team red" src="img/red.webp" alt="" width="1091" height="1500" loading="lazy">
+    <img class="team blue" src="img/blue.webp" alt="" width="858" height="1500" loading="lazy">
+    <canvas class="haze" aria-hidden="true"></canvas>
+    <div class="sides">
+      <h2>Pick a side tonight</h2>
+      <div class="get" id="again"></div>
+    </div>
+  </section>
+
+  <section class="start" id="start" aria-labelledby="first">
+    <h2 id="first">The first start</h2>
+    <p>Dustyard is an early test version and is not registered with Microsoft or Apple yet. So your computer asks once whether you trust it. Only say yes if you got this link from a friend.</p>
+    <div class="which" role="tablist" aria-label="Your computer">
+      <button role="tab" id="t-windows" aria-controls="s-windows" aria-selected="true">Windows</button>
+      <button role="tab" id="t-mac" aria-controls="s-mac" aria-selected="false" tabindex="-1">Mac</button>
+    </div>
+    <ol class="steps" id="s-windows" role="tabpanel" aria-labelledby="t-windows">
+      <li>Right-click the downloaded file and choose Extract All.</li>
+      <li>Open the new folder and start Dustyard.</li>
+      <li>If a blue window says that Windows protected your PC, choose More info, then Run anyway.</li>
+    </ol>
+    <ol class="steps" id="s-mac" role="tabpanel" aria-labelledby="t-mac">
+      <li>Open the downloaded file and drag Dustyard into your Applications folder. From there it can update itself.</li>
+      <li>Start it once. Your Mac says it cannot check the app. Press Done.</li>
+      <li>Open System Settings, then Privacy &amp; Security. Scroll down and press Open Anyway next to Dustyard.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>You download Dustyard once. After that it looks for a new version at each start and loads only what changed. Realistic shooting: not for children.</p>
+  <nav aria-label="More"><a href="#top">Download</a><a href="credits.txt">Credits</a></nav>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, from = document) => from.querySelector(s), $$ = (s, from = document) => [...from.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Which computer is this? An iPad says it is a Mac, but no Mac has a touch screen.
+  const says = (navigator.userAgentData?.platform || '') + ' ' + navigator.userAgent;
+  const device = /android|iphone|ipad|ipod|mobile/i.test(says) || (/mac/i.test(says) && navigator.maxTouchPoints > 1) ? 'phone'
+    : /windows|win32|win64/i.test(says) ? 'windows' : /mac/i.test(says) ? 'mac' : 'unknown';
+  document.documentElement.dataset.device = device;
+
+  const buttons = { windows: $('[data-for=windows]'), mac: $('[data-for=mac]') }, other = $('#other');
+  if (device === 'windows' || device === 'mac') {
+    const rest = device === 'mac' ? 'windows' : 'mac';
+    buttons[rest].hidden = true;
+    other.hidden = false;
+    other.href = buttons[rest].href;
+    other.textContent = rest === 'mac' ? 'Download for Mac instead' : 'Download for Windows instead';
+    // After the click the steps for this computer are what a player needs next.
+    buttons[device].addEventListener('click', () => setTimeout(() => $('#start').scrollIntoView(), 900));
+    other.addEventListener('click', () => { choose(rest); setTimeout(() => $('#start').scrollIntoView(), 900); });
+  } else if (device === 'phone') {
+    buttons.windows.hidden = buttons.mac.hidden = true;
+    const send = $('#send');
+    send.hidden = false;
+    send.addEventListener('click', async () => {
+      const url = location.origin + location.pathname;
+      try {
+        if (navigator.share) await navigator.share({ title: 'Dustyard', url });
+        else { await navigator.clipboard.writeText(url); $('#sent').textContent = 'Link copied. Paste it in a message to yourself'; }
+      } catch (problem) {
+        if (problem.name !== 'AbortError') $('#sent').textContent = 'Open this page on your computer: ' + url;
+      }
+    });
+  }
+
+  // The same buttons once more at the end of the page.
+  for (const b of $$('.front .get > a:not([hidden])')) { const c = b.cloneNode(true); c.removeAttribute('id'); $('#again').append(c); if (device !== 'phone') c.addEventListener('click', () => setTimeout(() => $('#start').scrollIntoView(), 900)); }
+  if (device === 'phone') $('#again').append(Object.assign(document.createElement('a'), { className: 'other', href: '#top', textContent: 'Send link to computer' }));
+
+  // Arrow keys move between tabs, as people with a keyboard expect.
+  function tabs(list, show) {
+    const all = $$('[role=tab]', list);
+    const go = i => { all.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; }); show(i); };
+    all.forEach((t, i) => {
+      t.addEventListener('click', () => go(i));
+      t.addEventListener('keydown', e => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        const next = (i + step + all.length) % all.length;
+        go(next); all[next].focus();
+      });
+    });
+    return go;
+  }
+  // Films play only while somebody can see them. Who asked for less motion starts them by hand.
+  const films = $$('.stage video'), film = $('#film'), still = $('#still');
+  let stopped = calm.matches, seesFilm = true, seesStage = false;
+  const signs = { play: 'M5 2l12 8-12 8z', pause: 'M4 2h4v16H4zM12 2h4v16h-4z' };
+  function run() {
+    const go = (v, wanted) => wanted ? v.play().catch(() => {}) : v.pause();
+    go(film, seesFilm && !stopped);
+    films.forEach(v => go(v, seesStage && !stopped && v.classList.contains('on')));
+    still.setAttribute('aria-label', stopped ? 'Play the film' : 'Pause the film');
+    $('path', still).setAttribute('d', stopped ? signs.play : signs.pause);
+  }
+  still.addEventListener('click', () => { stopped = !stopped; run(); });
+  new IntersectionObserver(([e]) => { seesFilm = e.isIntersecting; run(); }).observe(film);
+  new IntersectionObserver(([e]) => { seesStage = e.isIntersecting; run(); }, { threshold: .2 }).observe($('#stage'));
+  tabs($('.pick'), i => { films.forEach((v, n) => v.classList.toggle('on', n === i)); run(); });
+
+  // The gun: 48 pictures of one whole turn for each build. It turns with the page and with the hand.
+  const TURN = 48, gun = $('#gun'), plate = $('canvas', gun), ink = plate.getContext('2d'), sets = {};
+  let build = 'plain', angle = 0, near = false;
+  function load(name) {
+    return sets[name] ??= Array.from({ length: TURN }, (_, i) => {
+      const p = new Image();
+      p.onload = show; p.src = `turn/${name}_${String(i).padStart(2, '0')}.webp`;
+      return p;
+    });
+  }
+  function show() {
+    const p = load(build)[((Math.round(angle) % TURN) + TURN) % TURN];
+    if (!p.complete || !p.naturalWidth) return;
+    ink.clearRect(0, 0, plate.width, plate.height); ink.drawImage(p, 0, 0, plate.width, plate.height);
+  }
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; follow(); }, { rootMargin: '600px' }).observe(gun);
+  // In the middle of the window it is seen a little from the front; the hand turns it on from there.
+  let hand = null, turned = 0;
+  function follow() {
+    if (!near || hand) return;
+    const r = gun.getBoundingClientRect();
+    angle = 4 + turned + (calm.matches ? 0 : (innerHeight - r.top * 2 - r.height) / 180); show();
+  }
+  addEventListener('scroll', follow, { passive: true });
+  gun.addEventListener('pointerdown', e => { hand = { x: e.clientX, angle, turned }; gun.setPointerCapture(e.pointerId); });
+  gun.addEventListener('pointermove', e => { if (hand) { const by = (hand.x - e.clientX) / 14; angle = hand.angle + by; turned = hand.turned + by; show(); } });
+  for (const end of ['pointerup', 'pointercancel']) gun.addEventListener(end, () => { hand = null; });
+  const names = $$('#builds [data-set]').map(b => b.dataset.set);
+  tabs($('#builds'), i => { build = names[i]; show(); });
+  const system = tabs($('.which'), i => { $('#s-windows').hidden = i !== 0; $('#s-mac').hidden = i !== 1; });
+  function choose(name) { system(name === 'mac' ? 1 : 0); }
+  choose(device);
+
+  // Dust between the teams: warm on the left, cold on the right. It rests when nobody sees it.
+  const canvas = $('.haze'), pen = canvas.getContext('2d'), front = $('.teams');
+  let w, h, dust = [], running = false, last = 0;
+  const puff = colour => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const p = c.getContext('2d'), g = p.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, `rgb(${colour} / 1)`); g.addColorStop(1, `rgb(${colour} / 0)`);
+    p.fillStyle = g; p.fillRect(0, 0, 128, 128); return c;
+  };
+  const warm = puff('255 170 104'), cold = puff('150 186 240');
+  function size() {
+    w = canvas.width = Math.round(front.clientWidth / 2); h = canvas.height = Math.round(front.clientHeight / 2);
+    dust = Array.from({ length: 90 }, (_, i) => {
+      const cloud = i < 14;
+      return { x: Math.random() * w, y: h * (cloud ? .45 + Math.random() * .6 : Math.random()), r: cloud ? h * (.22 + Math.random() * .3) : .8 + Math.random() * 1.8,
+        v: cloud ? 5 + Math.random() * 6 : 7 + Math.random() * 16, a: cloud ? .07 + Math.random() * .07 : .25 + Math.random() * .5, t: Math.random() * 7 };
+    });
+  }
+  function draw(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    pen.clearRect(0, 0, w, h);
+    for (const d of dust) {
+      d.x += d.v * dt; d.t += dt;
+      if (d.x - d.r > w) d.x = -d.r;
+      const y = d.y + Math.sin(d.t * .6) * 6, blue = Math.min(1, Math.max(0, d.x / w * 2 - .5));
+      pen.globalAlpha = d.a * (1 - blue); pen.drawImage(warm, d.x - d.r, y - d.r, d.r * 2, d.r * 2);
+      pen.globalAlpha = d.a * blue; pen.drawImage(cold, d.x - d.r, y - d.r, d.r * 2, d.r * 2);
+    }
+    if (running) requestAnimationFrame(draw);
+  }
+  size(); draw(0);
+  addEventListener('resize', () => { size(); if (!running) draw(0); });
+  new IntersectionObserver(([seen]) => {
+    const wanted = seen.isIntersecting && !calm.matches;
+    if (wanted && !running) { running = true; last = performance.now(); requestAnimationFrame(draw); }
+    running = wanted;
+  }).observe(front);
+})();
+</script>
+</body>
+</html>

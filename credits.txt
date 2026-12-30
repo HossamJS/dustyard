@@ -1,0 +1,71 @@
+# Art and sound credits
+
+| Files | Source | Licence |
+|---|---|---|
+| `Textures/`, `Props/`, `Sky/` | [Poly Haven](https://polyhaven.com) | CC0 |
+| `Soldier/Soldier.fbx`, `Idle` (skeleton and standing in the menu) | [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), copyright Microsoft | MIT, see `Soldier/LICENSE-Rocketbox.md` (keep that file with the game) |
+| `Soldier/fsb` (red team) | ["FSB Operator"](https://sketchfab.com/3d-models/fsb-operator-43a561e941704eefb1ab0614be4f0049) by **Mateusz Woliński (jeandiz)** on Sketchfab, with clothing by ErhanMatur, Bzovius, SrGeneroso, shedmon, Albin and Mayess and a magazine by N-GONE | CC BY 4.0 |
+| `Soldier/swat` (blue team) | ["S.W.A.T. Operator"](https://sketchfab.com/3d-models/swat-operator-9e82fabf26194896b5ad4a364d864eab) by **Mateusz Woliński (jeandiz)** on Sketchfab, with clothing by the same people and a magazine by bobeer | CC BY 4.0 |
+| | Both soldiers were fitted onto the Rocketbox skeleton, lost their rifles and arm patches, got armbands and smaller textures | |
+| `Soldier/Motion/` (walking, running, crouching, sliding, jumping, falling) | [Mixamo](https://www.mixamo.com), Adobe: "Pro Rifle Pack" and "Running Slide" | Free to use in games; the original files must not be handed out, so only the movements fitted onto our skeleton are here |
+| `Havana/` | ["Modular Havana Street - Low-Poly Asset Kit"](https://sketchfab.com/3d-models/modular-havana-street-low-poly-asset-kit-74f1e89642114d448168b2f0a1f1d56b) by **TRYFIELD** on Sketchfab: the pictures of the house fronts, the plaster and the street lamp. Cut out, sharpened, given relief maps and built into new houses for this game | CC BY 4.0 |
+| `Embassy/sign` | Drawn for this game | own work, CC0 |
+| `Havana/paving, sidewalk, tiles, palm_leaf, grain` | Drawn for this game, with a Poly Haven concrete as the surface | own work, CC0 |
+| `Weapons/m4` | ["Colt M4A1 Carbine"](https://sketchfab.com/3d-models/fa4a73faf4234e5db4066335074a7655) by **8sianDude** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/ak` | ["AK-47(Disassembly of weapons)"](https://sketchfab.com/3d-models/a1a1750320864923884608db5dc0ea33) by **skartemka** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/shotgun` | ["M4 Super 90 (JW2) Brand-Friendly version"](https://sketchfab.com/3d-models/7e472e24152246708cac8b6f1613c7a8) by **8sianDude** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/sniper` | ["Remington Model 700 BDL"](https://sketchfab.com/3d-models/09c6c23bde8547b1880d76d6b95cd481) by **8sianDude** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/pistol` | ["Colt Government Model 1911 Pre-Series 70"](https://sketchfab.com/3d-models/d678acd79a3e48c7a390922192a3cc2f) by **8sianDude** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/knife` | Ka-Bar knife by gamekorp on OpenGameArt | CC0 |
+| `Weapons/g_frag, g_sticky` | ["M67 Fragmentation Grenade"](https://sketchfab.com/3d-models/m67-fragmentation-grenade-26eda181849f4d188f69105302fd7b65) by **FJH** on Sketchfab: the frag grenade, and the lever, ring and pin of the sticky grenade | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/g_smoke` | ["M18 Smoke Grenade"](https://sketchfab.com/3d-models/m18-smoke-grenade-d0614d2c359e4e5ba4e14064dc2c8d59) by **Eric Wallbank** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/g_flash` | ["Flashbang grenade"](https://sketchfab.com/3d-models/flashbang-grenade-2799b0b859c74db6ae8752fdc6bb4c04) by **Nikolay Kudrin** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/g_fire` | ["Molotov Cocktail"](https://sketchfab.com/3d-models/molotov-cocktail-e57a0fd669974a3dab7d3919bda9032c) by **LiliumLetifer** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/g_stun` | ["Zarya 2 stun grenade"](https://sketchfab.com/3d-models/zarya-2-stun-grenade-f19a970e9a9a4656a8c4303282e29667) by **alpenfant** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| | The five grenade models were converted to OBJ, resized, split into body, lever, ring and pin, and given smaller textures for this game | |
+| `Weapons/scar` | ["FN Scar-L Assault Rifle"](https://sketchfab.com/3d-models/ea1823de59684fd596d9f6726382f948) by **Hitansh 3D** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/mp5` | ["HK MP5 SMG"](https://sketchfab.com/3d-models/hk-mp5-smg-fad0226e1dcf4af180f707a5509d3a4e) by **dani-zzz** on Sketchfab | CC BY 4.0 |
+| `Weapons/awm` | ["L115A3"](https://sketchfab.com/3d-models/3b732b97c72440229c17b78e565f965e) by **Mortavex** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/lmg` | ["M249 DIY builds (2)"](https://sketchfab.com/3d-models/c489c3bf18ee487186469cca48b56c82) by **Orpind** on Sketchfab | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `Weapons/deagle` | ["Desert Eagle"](https://sketchfab.com/3d-models/desert-eagle-cabde59f5cf24effaf80536e35d04e95) by **ELIZION** on Sketchfab | CC BY 4.0 |
+| `Weapons/m9` | ["M9 Bayonet (Default)"](https://sketchfab.com/3d-models/36593001f0164a50a2039d9ef1e511ff) by **Firewarden** on Sketchfab | CC BY 4.0 |
+| `Weapons/karambit` | ["Karambit"](https://sketchfab.com/3d-models/dfd7606f189a413681305a39b8841ce8) by **Diamonddogkz** on Sketchfab | CC BY 4.0 |
+| `Weapons/butterfly` | ["Butterfly Knife NOX Balisong"](https://sketchfab.com/3d-models/e2b7ed11b1b443c69bb6b3d7ce9aeed8) by **Frobin_G** on Sketchfab | CC BY 4.0 |
+| `Weapons/kukri` | ["Kukri knife"](https://sketchfab.com/3d-models/1964c05fd5b9462791219c90fa2d24a0) by **maxij174** on Sketchfab | CC BY 4.0 |
+| `Weapons/parts` (sights, muzzle parts, grips, bipod, drum, stock, lasers) | ["M4A4 carbine pbr"](https://sketchfab.com/3d-models/7db8ad6ac71d4c0a8df13850d6d01338) by **javadbayat** on Sketchfab: only its attachments, taken apart, changed and in part rebuilt. The 6x scope is the one of `Weapons/sniper` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| | The Sketchfab models above were converted to OBJ, resized, split into moving parts and given smaller textures for this game. Parts were left out, the holes of two rear sights were made wider, and the M4 lost a sticker and got a longer magazine. The names and signs of real makers were painted over. Keep their credits with the game | |
+| `Resources/Audio/*Scar*, *Mp5*, *Awm*, *Lmg*, *Deagle*` | Mixed from the CC0 recordings below | own work |
+| `Resources/Audio/PinPull*, LeverPing*, Lighter*, Stick*, Bounce*, SmokePop*, FlashBang*, StunBang*, GlassBreak*, Fire*` | Mixed from the CC0 recordings below and calculated noise | own work |
+| `Effects/Blast, Flames, Flash, Billow` | [Free VFX image sequences & flipbooks](https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks) by **Thomas Iché**, Unity Technologies; cut, coloured and joined for this game | CC0 |
+| Weapon skins (`Generated/Materials/Skin_*`) | Painted by `Assets/Editor/SkinGenerator.cs` | own work |
+| `Resources/Audio/Voice/Announcer_*` | "Warlord" announcer voice pack by **VoiceBosch**, on OpenGameArt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); used unchanged. Keep this credit with the game |
+| `Resources/Audio/Voice/Male_*, Female_*` | Voiceover Pack by [Kenney](https://kenney.nl) | CC0 |
+| `Resources/Audio/AkShot, SniperShot, PistolShot, ShotgunShot, Cycle` | [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) | CC0 |
+| `Resources/Audio/Explosion*, Rubble*` | Mixed from "Chunky explosion" and explosions on OpenGameArt (CC0) and calculated noise | own work |
+| `Plugins/SteamAudio` | [Steam Audio](https://github.com/ValveSoftware/steam-audio) 4.8.1 by Valve, only its libraries for Mac and Windows; other licences in THIRDPARTY.md | Apache License 2.0 |
+| `Resources/Audio/Hiss, Slide, Swing` | Chunky explosion, explosions, steam release sounds and swishes sound pack on OpenGameArt | CC0 |
+| `Resources/Fonts/BarlowCondensed*` | [Barlow](https://github.com/jpt/barlow), copyright The Barlow Project Authors | SIL Open Font License 1.1, see `LICENSE-Barlow.txt` (keep that file with the game) |
+| `Resources/Fonts/Tajawal*` (Arabic names) | [Tajawal](https://fonts.google.com/specimen/Tajawal), copyright 2018 Boutros International | SIL Open Font License 1.1, see `LICENSE-Tajawal.txt` (keep that file with the game) |
+| `Resources/Audio/Shot*` | [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), AR-15 recordings | CC0 |
+| `Resources/Audio/MagOut*, MagIn*, Bolt*, Round*, Shell*, Pump*` | [Gun reload sounds](https://opengameart.org/content/gun-reload-sounds), [2 gun reloads](https://opengameart.org/content/2-gun-reloads), [Gun reload sound effects](https://opengameart.org/content/gun-reload-sound-effects), [Handgun reload](https://opengameart.org/content/handgun-reload-sound-effect), [Shotgun reload](https://opengameart.org/content/shotgun-reload-sound-effects) | CC0 |
+| `Resources/Audio/Hurt, Death` | [Grunts, male death and pain](https://opengameart.org/content/grunts-male-death-and-pain) | CC0 |
+| `Resources/Audio/Hit*, StepConcrete*` | [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2), [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx), [Impact](https://opengameart.org/content/impact), [Different steps](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | CC0 |
+| `Resources/Audio/Casing` | [Metal impact sounds](https://opengameart.org/content/metal-impact-sounds) | CC0 |
+| `Resources/Audio/LoopCity`, `FarRooster` | ["Havana, Cuba - Vedado early morning soundscape"](https://archive.org/details/aporee_32411_37266) by **Matt Rogalsky** on the Internet Archive; cut, filtered and looped | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Resources/Audio/WindPalms` | ["Arset Ben Chebi, Marrakesch, Marokko - wind in palm trees"](https://archive.org/details/aporee_21778_25315) by **udo noll** on the Internet Archive; cut, filtered and looped | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Resources/Audio/LoopHarbour`, `FarMetal` | ["Niehler Hafen, container harbour, Köln"](https://archive.org/details/aporee_18867_21880) by **udo noll** on the Internet Archive; cut, filtered and looped | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Resources/Audio/FarHorn` | ["West Wittering, UK - ships foghorn"](https://archive.org/details/aporee_34620_39791) by **david m** on the Internet Archive; cut, filtered and looped | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Resources/Audio/FarBird_7` to `10` | ["Changjiang, Hainan, China - Tropical birds in the morning"](https://archive.org/details/aporee_36444_41783) by **connorwalsh** on the Internet Archive; cut, filtered and looped | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `Resources/Audio/Lapping`, `FarGull` | ["GOLD TAPE: 53 54 Water (USC Cinema / Sunset Editorial collection)"](https://archive.org/details/GOLD_TAPE_53_54_Water) on the Internet Archive; cut, filtered and looped | CC0 |
+| `Resources/Music/Menu` | "Stay the Course" Kevin MacLeod ([incompetech.com](https://incompetech.com)). Licensed under Creative Commons: By Attribution 4.0 License. Used unchanged. Keep this credit with the game | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| `Resources/Music/Start` | "Gothamlicious" Kevin MacLeod ([incompetech.com](https://incompetech.com)). Licensed under Creative Commons: By Attribution 4.0 License. Used unchanged. Keep this credit with the game | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| `Resources/Music/LastMinute` | "Big Drumming" Kevin MacLeod ([incompetech.com](https://incompetech.com)). Licensed under Creative Commons: By Attribution 4.0 License. Used unchanged. Keep this credit with the game | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| `Resources/Music/Win` | "Strength of the Titans" Kevin MacLeod ([incompetech.com](https://incompetech.com)). Licensed under Creative Commons: By Attribution 4.0 License. Used unchanged. Keep this credit with the game | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| `Resources/Music/Lose` | "Man Down" Kevin MacLeod ([incompetech.com](https://incompetech.com)). Licensed under Creative Commons: By Attribution 4.0 License. Used unchanged. Keep this credit with the game | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) |
+| `Resources/Audio/Wind` | [Windy ambient noise](https://opengameart.org/content/windy-ambient-noise) | CC0 |
+| `Resources/Audio/StepConcrete*, StepWood*` | [Footsteps on different surfaces](https://opengameart.org/content/footsteps-on-different-surfaces), derived from footstep-concrete and footstep-wood by **swuing** and "Squeaky footstep" by **ceberation** on freesound.org; filtered and mixed for this game | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Keep this credit with the game |
+| `Resources/Audio/StepMetal*, StepLadder*` | Same pack, derived from "fboots on aluminum ladder 01" by **Eelke** on freesound.org; filtered and mixed for this game | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Keep this credit with the game |
+| `Resources/Audio/Breath*, Gasp*` | [Owlish Media Sound Effects](https://opengameart.org/content/sound-effects-pack), [Ghost breath](https://opengameart.org/content/ghost-breath) | CC0 |
+| `Resources/Audio/Heartbeat` | [Heartbeat sounds](https://opengameart.org/content/heartbeat-sounds) | CC0 |
+| `Resources/Audio/Cloth*` | [202 more sound effects](https://opengameart.org/content/202-more-sound-effects) | CC0 |
+| `Resources/Audio/Whizz*, Ringing`, distant shots and shells on metal and wood | Calculated, or made from the recordings above | own work |
